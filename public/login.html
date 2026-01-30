@@ -1,0 +1,143 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Login - Telecaller</title>
+   <link rel="stylesheet" href="/styles.css">
+ </head>
+ <body>
+   <!-- Animated Bubble Background -->
+   <div class="bubble-container">
+     <div class="bubble"></div>
+     <div class="bubble"></div>
+     <div class="bubble"></div>
+     <div class="bubble"></div>
+     <div class="bubble"></div>
+     <div class="bubble"></div>
+     <div class="bubble"></div>
+     <div class="bubble"></div>
+   </div>
+ 
+   <!-- Main Container -->
+   <div class="auth-container">
+     <div class="auth-card">
+       <div class="auth-header">
+         <h1>Welcome Back</h1>
+         <p>Sign in to your account to continue</p>
+       </div>
+ 
+       <form class="auth-form" id="loginForm" novalidate>
+         <div class="form-group">
+           <label for="email" class="form-label">Email Address</label>
+           <div class="input-wrapper">
+             <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+             </svg>
+             <input
+               type="email"
+               id="email"
+               name="email"
+               class="form-input"
+               placeholder="Enter your email"
+               required
+               autocomplete="email"
+               aria-label="Email address"
+             />
+           </div>
+         </div>
+ 
+         <div class="form-group">
+           <label for="password" class="form-label">Password</label>
+           <div class="input-wrapper">
+             <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+             </svg>
+             <input
+               type="password"
+               id="password"
+               name="password"
+               class="form-input"
+               placeholder="Enter your password"
+               required
+               autocomplete="current-password"
+               aria-label="Password"
+             />
+           </div>
+         </div>
+ 
+         <button type="submit" class="btn btn-primary" id="submitBtn">
+           Sign In
+         </button>
+       </form>
+ 
+       <div class="auth-link">
+         <a href="/forgot-password">Forgot your password?</a>
+       </div>
+ 
+       <div class="auth-link" style="margin-top: 12px;">
+         <span style="color: var(--text-secondary);">Don't have an account? </span>
+         <a href="/signup">Sign up</a>
+       </div>
+     </div>
+   </div>
+ 
+   <!-- Scripts -->
+   <script src="/assets/api.js"></script>
+   <script src="/assets/toast.js"></script>
+   <script>
+     const form = document.getElementById('loginForm');
+     const submitBtn = document.getElementById('submitBtn');
+ 
+     form.addEventListener('submit', async (e) => {
+       e.preventDefault();
+       
+       const email = document.getElementById('email').value.trim();
+       const password = document.getElementById('password').value;
+ 
+       // Validation
+       if (!email || !password) {
+         showError('Please fill in all fields');
+         return;
+       }
+ 
+       // Disable button and show loading
+       submitBtn.disabled = true;
+       submitBtn.classList.add('btn-loading');
+       const originalText = submitBtn.innerHTML;
+       submitBtn.innerHTML = '<span class="spinner"></span> Signing in...';
+ 
+       try {
+         const response = await API.login(email, password);
+ 
+         if (response.ok) {
+           showSuccess(response.data.message || 'Login successful! Redirecting...');
+           
+           // Redirect to dashboard after short delay
+           setTimeout(() => {
+             window.location.href = '/dashboard';
+           }, 1000);
+         } else {
+           // Handle different error statuses
+           const errorMessage = response.data?.message || 
+             (response.status === 401 ? 'Invalid email or password' :
+              response.status === 400 ? 'Please fill in all fields' :
+              response.status >= 500 ? 'Server error. Please try again later.' :
+              'Login failed. Please try again.');
+           
+           showError(errorMessage);
+         }
+       } catch (error) {
+         showError('An unexpected error occurred. Please try again.');
+         console.error('Login error:', error);
+       } finally {
+         // Re-enable button
+         submitBtn.disabled = false;
+         submitBtn.classList.remove('btn-loading');
+         submitBtn.innerHTML = originalText;
+       }
+     });
+   </script>
+ </body>
+ </html>
+

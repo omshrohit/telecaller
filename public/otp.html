@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Reset Token - Telecaller</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Animated Bubble Background -->
+  <div class="bubble-container">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Enter Reset Token</h1>
+        <p>Paste the token from your email or server logs. We'll take you to the reset screen.</p>
+      </div>
+
+      <form class="auth-form" id="tokenForm" novalidate>
+        <div class="form-group">
+          <label for="token" class="form-label">Reset token</label>
+          <div class="input-wrapper">              
+            <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 4V9a2 2 0 012-2h8z"></path>
+            </svg>
+            <input
+              type="text"
+              id="token"
+              name="token"
+              class="form-input"  
+              placeholder="e.g. 9f1a0c3e5d..."
+              required
+              aria-label="Password reset token"
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="continueBtn">
+          Continue
+        </button>
+      </form>
+
+      <div class="auth-link" style="margin-top: 24px;">
+        <a href="/forgot-password">Need a new link?</a>
+      </div>
+      <div class="auth-link" style="margin-top: 8px;">
+        <a href="/login">Back to login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/toast.js"></script>
+  <script>
+    const form = document.getElementById('tokenForm');
+    const continueBtn = document.getElementById('continueBtn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const token = document.getElementById('token').value.trim();
+
+      if (!token) {
+        showError('Please paste the token from your email.');
+        return;
+      }
+
+      continueBtn.disabled = true;
+      continueBtn.classList.add('btn-loading');
+      const original = continueBtn.innerHTML;
+      continueBtn.innerHTML = '<span class="spinner"></span> Opening...';
+
+      setTimeout(() => {
+        continueBtn.disabled = false;
+        continueBtn.classList.remove('btn-loading');
+        continueBtn.innerHTML = original;
+        window.location.href = `/reset-password/${token}`;
+      }, 300);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call History - Telecaller CRM</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body {
+      display: block;
+      padding: 0;
+      overflow-y: auto;
+      align-items: flex-start;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+      padding: 24px;
+    }
+
+    .page-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .parent-page-header{
+      width:100%;
+      /* background-color: #07aff1; */
+      /* box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); */
+      box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+    }
+    .page-header {
+      padding:2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      
+      /* background: #7082aa; */
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .filter-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: black;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+    }
+
+    .table-container {
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 14px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    th {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 15px;
+      color: black;
+    }
+
+    tbody tr {
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .status-connected { background: rgba(16, 185, 129, 0.2); color:black; }
+    .status-not { background: rgba(239, 68, 68, 0.2); color: black; }
+
+    .download-btn {
+      padding: 10px 20px;
+      background: var(--primary);
+      color:black;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .page-shell {
+        padding: 16px;
+      }
+
+      .page-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bubble-container">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+
+      <div class="parent-page-header">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Call History</div>
+          <p style="color: var(--text-secondary); margin-top:4px; font-size:1.4rem;">Complete log of outbound and inbound engagements</p>
+        </div>
+        <button class="download-btn" id="downloadBtn">Download Logs</button>
+      </div>
+      </div>
+  <div class="page-shell">
+    <div class="page-card">
+      <div class="filters">
+        <button class="filter-chip active">Today</button>
+        <button class="filter-chip">Week</button>
+        <button class="filter-chip">Month</button>
+        <button class="filter-chip active" style="border-color: var(--success); color: var(--success);">Connected</button>
+        <button class="filter-chip">Not Connected</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Number</th>
+              <th>Status</th>
+              <th>Duration</th>
+              <th>Time</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">+1 202 555 0136</td>
+              <td><span class="status-pill status-connected">Connected</span></td>
+              <td>08:21</td>
+              <td>Today • 10:34 AM</td>
+              <td>Qualified lead, waiting on contract.</td>
+            </tr>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">+1 202 555 0199</td>
+              <td><span class="status-pill status-not">No Answer</span></td>
+              <td>00:25</td>
+              <td>Today • 11:10 AM</td>
+              <td>Voicemail left.</td>
+            </tr>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">+1 202 555 0113</td>
+              <td><span class="status-pill status-connected">Connected</span></td>
+              <td>04:03</td>
+              <td>Today • 02:40 PM</td>
+              <td>Requested follow-up tomorrow.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/toast.js"></script>
+  <script>
+    document.getElementById('downloadBtn').addEventListener('click', () => showSuccess('Logs download started'));
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
+        showSuccess(`${chip.textContent} filter toggled`);
+      });
+    });
+  </script>
+</body>
+</html>
+

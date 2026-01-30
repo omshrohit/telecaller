@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leads - Telecaller CRM</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body {
+      display: block;
+      padding: 0;
+      overflow-y: auto;
+      align-items: flex-start;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      position: relative; 
+      z-index: 1;
+      padding: 24px;
+    }
+
+    .page-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+   
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);   
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary-light);
+      color: var(--primary-light);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: left;
+      font-size: 14px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    th {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    tbody tr {
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .status-hot { background: rgba(239, 68, 68, 0.2); color: #fecaca; }
+    .status-warm { background: rgba(251, 191, 36, 0.2); color: #fde68a; }
+    .status-cold { background: rgba(14, 165, 233, 0.2); color: #bfdbfe; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .action-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .action-chip:hover {
+      border-color: var(--primary-light);
+      color: var(--primary-light);
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .page-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-light);
+      color: white;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .page-shell {
+        padding: 16px;
+      }
+
+      .page-card {
+        padding: 20px;
+      }
+
+      th, td {
+        padding: 12px;
+      }
+    }
+
+
+
+
+
+
+    /*from here new code for sidebar and header */
+
+        /* Sidebar - Same glassmorphism */
+    .dashboard-sidebar {
+      width: 260px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--border-color);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 72px;
+      height: calc(100vh - 72px);
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin-bottom: 4px;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      transform: translateX(4px);
+    }
+
+    .nav-item.active {
+      background: rgba(99, 102, 241, 0.2);
+      color: var(--primary-light);
+      border-left: 3px solid var(--primary-light);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-bottom: 12px;
+    }
+
+    .user-info-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    .user-details {
+      flex: 1;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(99, 102, 241, 0.2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+   /* Main Layout */
+    .leads-main {
+      display: flex;
+      min-height: calc(100vh - 72px);
+    }
+
+    
+    /* Header - Glassmorphism */
+    .dashboard-header {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: white;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .header-center {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .search-bar {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-light);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-icon-btn {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      color: var(--text-primary);
+    }
+
+    .header-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--error);
+      color: white;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 10px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .btn-new-lead {
+      padding: 10px 20px;
+      background: var(--primary);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-new-lead:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .user-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    /* mobile btn toggle */
+
+        .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+     @media (max-width: 768px) {
+      .dashboard-header {
+        padding: 12px 16px;
+      }
+
+      .header-center {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .btn-new-lead {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .dashboard-sidebar {
+        position: fixed;
+        left: -260px;
+        top: 72px;
+        transition: left 0.3s ease;
+        z-index: 200;
+        height: calc(100vh - 72px);
+      }
+
+      .dashboard-sidebar.open {
+        left: 0;
+      }
+
+      .dashboard-content {
+        padding: 16px;
+      }
+    }
+
+
+
+
+    /* form model */
+    
+ /* ===== Overlay ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(88, 82, 170, 0.55);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 999;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ===== Modal Container ===== */
+.modal-container {
+  width: 880px;
+  max-width: 95%;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px);
+  border-radius: 22px;
+  padding: 32px 34px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+
+  /* animation */
+  transform: translateY(30px) scale(0.96);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.modal-overlay.active .modal-container {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* ===== Title ===== */
+.modal-container h2 {
+  margin-bottom: 22px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ===== Form Grid ===== */
+.lead-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+/* ===== Inputs ===== */
+input,
+select,
+textarea {
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+select option {
+  color: #000;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  background: rgba(255, 255, 255, 0.26);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+textarea {
+  resize: none;
+  height: 90px;
+}
+
+/* ===== Actions ===== */
+.modal-actions {
+  grid-column: span 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.modal-actions button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+/* Cancel */
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Save */
+.modal-actions button[type="submit"] {
+  background: linear-gradient(135deg, #6d5dfc, #8f7bff);
+  color: #fff;
+ 
+}
+
+.modal-actions button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+  </style>
+</head>
+<body>
+  <div class="bubble-container">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+      <header class="dashboard-header">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <div class="logo">T</div>
+        <div class="app-title">Telecaller CRM</div>
+      </div>
+      <div class="header-center">
+        <div class="search-bar">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input type="text" class="search-input" placeholder="Search contacts, leads, reminders...">
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="header-icon-btn" title="Notifications">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+          </svg>
+          <span class="badge">3</span>
+        </button>
+        <button class="header-icon-btn" title="Settings">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </button>
+        <button  onclick="openModal()"  class="btn-new-lead" id="newLeadBtn"><a class="newlead" href="#modalOverlay">New Lead</a></button>
+        <div class="user-avatar">JD</div>
+      </div>
+    </header>
+  <div class="leads-main">
+        <!-- Sidebar -->
+      <aside class="dashboard-sidebar" id="sidebar">
+        <nav>
+          <a href="dashboard.html" class="nav-item active">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="./leads.html" class="nav-item">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <span>Leads</span>
+          </a>
+          <a href="./followups.html" class="nav-item">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span>Follow-ups</span>
+          </a>
+          <a href="./reminders.html" class="nav-item">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Reminders</span>
+          </a>
+          <a href="./call-history.html" class="nav-item">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h9l7 7v7a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Call History</span>
+          </a>
+          <a href="./profile.html" class="nav-item">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 10-6 0 3 3 0 006 0zM19.5 13.5V21m0 0l-2.5-2.5M19.5 21l2.5-2.5"></path>
+            </svg>
+            <span>Profile</span>
+          </a>
+          <a href="#" class="nav-item" id="sidebarLogout">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+            <span>Logout</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-info">
+            <div class="user-info-avatar">JD</div>
+            <div class="user-details">
+              <div class="user-name">John Doe</div>
+              <div class="user-role">Telecaller</div>
+            </div>
+          </div>
+          <a href="#" class="nav-item" id="logoutBtn">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+  <div class="page-shell">
+    <div class="page-card">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Lead Manager</div>
+          <p style="color: var(--text-secondary); margin-top: 4px;">Track and prioritize telecaller leads</p>
+        </div>
+        <button class="btn btn-primary" style="width:auto; padding: 10px 20px;">+ Import Leads</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" class="form-input" placeholder="Search leads by name, phone or source">
+        <button class="btn btn-primary" style="width:auto; padding: 10px 20px;">Advanced Filters</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-pill active">All</button>
+        <button class="filter-pill">Hot</button>
+        <button class="filter-pill">Warm</button>
+        <button class="filter-pill">Cold</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Category</th>
+              <th>Source</th>
+              <th>Last Call</th>
+              <th>Next Follow-up</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">Emma Wilson</td>
+              <td>+1 202 555 0136</td>
+              <td><span class="status-badge status-hot">Hot</span></td>
+              <td>Website</td>
+              <td>Today 10:30 AM</td>
+              <td>Today 4:00 PM</td>
+              <td>
+                <div class="actions">
+                  <button class="action-chip">Call</button>
+                  <button class="action-chip">Add Note</button>
+                  <button class="action-chip">Update</button>
+                  <button class="action-chip">Details</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">David Martinez</td>
+              <td>+1 202 555 0199</td>
+              <td><span class="status-badge status-warm">Warm</span></td>
+              <td>Referral</td>
+              <td>Yesterday 5:15 PM</td>
+              <td>Tomorrow 9:00 AM</td>
+              <td>
+                <div class="actions">
+                  <button class="action-chip">Call</button>
+                  <button class="action-chip">Add Note</button>
+                  <button class="action-chip">Update</button>
+                  <button class="action-chip">Details</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">Lisa Anderson</td>
+              <td>+1 202 555 0113</td>
+              <td><span class="status-badge status-cold">Cold</span></td>
+              <td>Event</td>
+              <td>3 days ago</td>
+              <td>Next Week</td>
+              <td>
+                <div class="actions">
+                  <button class="action-chip">Call</button>
+                  <button class="action-chip">Add Note</button>
+                  <button class="action-chip">Update</button>
+                  <button class="action-chip">Details</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button class="page-btn">&larr;</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">&rarr;</button>
+      </div>
+    </div>
+  </div>
+    <div class="modal-overlay" id="modalOverlay" >
+  
+  <!-- Modal Box -->
+  <div class="modal-container" onclick="event.stopPropagation()">
+    <h2> Add New Lead</h2>
+
+    <form class="lead-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter full name">
+      </div>
+
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" placeholder="Enter mobile number">
+      </div>
+
+      <div class="form-group">
+        <label>Alternate Number</label>
+        <input type="tel" placeholder="Enter alternate number">
+      </div>
+
+      <div class="form-group">
+        <label>Email ID</label>
+        <input type="email" placeholder="Enter email address">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Address</label>
+        <textarea placeholder="Enter address"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Lead Source</label>
+        <select>
+          <option value="">Select source</option>
+          <option>Facebook</option>
+          <option>Google</option>
+          <option>Instagram</option>
+          <option>Referral</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Lead Category</label>
+        <select>
+          <option value="">Select category</option>
+          <option>Hot</option>
+          <option>Warm</option>
+          <option>Cold</option>
+          <option>Not Interested</option>
+        </select>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Notes</label>
+        <textarea placeholder="Add notes"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+        <button type="submit">Save Lead</button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+  <script src="/assets/toast.js"></script>
+  <script>
+        // Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('open');
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+      const sidebar = document.getElementById('sidebar');
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      if (window.innerWidth <= 768 && sidebar.classList.contains('open')) {
+        if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+          sidebar.classList.remove('open');
+        }
+      }
+    });
+    document.querySelectorAll('.action-chip').forEach(btn => {
+      btn.addEventListener('click', () => showSuccess(`${btn.textContent} action coming soon`));
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        showSuccess(`${pill.textContent} filter applied`);
+      });
+    });
+
+
+    
+      function openModal() {
+    document.getElementById("modalOverlay").classList.add("active");
+    document.body.style.overflow = "hidden"; // lock background scroll
+  }
+
+  function closeModal() {
+    document.getElementById("modalOverlay").classList.remove("active");
+    document.body.style.overflow = "auto";
+  }
+  </script>
+</body>
+</html>
+
